@@ -1,4 +1,4 @@
-# Lumos 1.0.0 — Release Packaging
+# Lumos 1.0.1 — Release Packaging
 
 Lumos is packaged as a self-contained Windows x64 application. The end user does not need to install .NET separately.
 
@@ -14,7 +14,7 @@ The script runs the full regression suite, publishes `Lumos.exe`, verifies the l
 
 Outputs:
 - `artifacts\publish\win-x64\Lumos.exe` — self-contained application
-- `artifacts\installer\Lumos-Setup-1.0.0-win-x64.exe` — installer, when Inno Setup 6 is available
+- `artifacts\installer\Lumos-Setup-1.0.1-win-x64.exe` — installer, when Inno Setup 6 is available
 
 ## Installation behavior
 
@@ -27,5 +27,5 @@ Outputs:
 
 ## Version
 
-Product version: 1.0.0
+Product version: 1.0.1
 Publisher: Etharic

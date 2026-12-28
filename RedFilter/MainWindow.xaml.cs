@@ -105,6 +105,21 @@ public partial class MainWindow : Window
     void Master_Click(object s, RoutedEventArgs e) => ToggleMaster();
     public void ToggleMasterFromExternal() => ToggleMaster();
 
+    /// <summary>
+    /// External control (see ExternalControlService): moves the same sliders the user drags,
+    /// so the change goes through Slider_Changed -> Commit exactly like a manual adjustment.
+    /// Only acts while the master is on and the matching filter is selected.
+    /// </summary>
+    public FilterState HandleExternalCommand(int command, double value)
+    {
+        var s = controller.Desired;
+        if (command == ExternalControlService.CommandSetRedIntensity && s.MasterEnabled && s.ColorMode == ColorMode.Red)
+            RedIntensity.Value = Math.Clamp(value, RedIntensity.Minimum, RedIntensity.Maximum);
+        else if (command == ExternalControlService.CommandSetWhitePoint && s.MasterEnabled && s.WhitePointEnabled)
+            WhitePoint.Value = Math.Clamp(value, WhitePoint.Minimum, WhitePoint.Maximum);
+        return controller.Desired;
+    }
+
     void ToggleMaster()
     {
         scheduler.NoteManualOverride();

@@ -13,6 +13,7 @@ public partial class App : System.Windows.Application
     MagnificationRenderer? renderer;
     StateController? controller;
     GlobalHotkeyService? hotkey;
+    ExternalControlService? externalControl;
     MainWindow? window;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -36,6 +37,8 @@ public partial class App : System.Windows.Application
         window = new MainWindow(controller, settingsService, settings);
         MainWindow = window;
         hotkey = new GlobalHotkeyService(window.ToggleMasterFromExternal);
+        try { externalControl = new ExternalControlService(window.HandleExternalCommand); }
+        catch { /* The optional control channel must never prevent Lumos from running. */ }
 
         if (!hotkey.IsRegistered)
             MessageBox.Show("Ctrl + Alt + R is already in use. Lumos remains available from the tray.", "Lumos");
@@ -46,6 +49,7 @@ public partial class App : System.Windows.Application
     protected override void OnExit(ExitEventArgs e)
     {
         hotkey?.Dispose();
+        externalControl?.Dispose();
         renderer?.Dispose();
         single?.Dispose();
         base.OnExit(e);
